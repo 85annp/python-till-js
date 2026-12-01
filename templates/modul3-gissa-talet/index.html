@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Gissa talet</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="spel-kort">
+    <h1>🎯 Gissa talet</h1>
+    <p>Jag tänker på ett tal mellan <strong>1</strong> och <strong>100</strong>.</p>
+
+    <form id="gissa-form" class="gissa-rad">
+      <input id="gissning-input" type="number" min="1" max="100" placeholder="1–100" required>
+      <button type="submit" id="gissa-knapp">Gissa</button>
+    </form>
+
+    <p id="ledtrad" class="ledtrad">Skriv ett tal för att börja!</p>
+    <p class="status">Antal försök: <strong id="forsok-text">0</strong></p>
+
+    <button id="nytt-spel-knapp" class="btn-sekundar">🔄 Nytt spel</button>
+  </main>
+</body>
+</html>

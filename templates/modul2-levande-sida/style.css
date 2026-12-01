@@ -1,0 +1,127 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f6f9;
+  color: #1e293b;
+  margin: 0;
+  padding: 20px;
+  transition: background 0.25s, color 0.25s;
+}
+
+body.dark-mode {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.topbar {
+  max-width: 520px;
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand { font-weight: 700; font-size: 1.1rem; }
+
+.produkt-kort {
+  max-width: 520px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  transition: background 0.25s;
+}
+
+body.dark-mode .produkt-kort {
+  background: #1e293b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.etikett {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pris { font-size: 1.5rem; font-weight: 700; margin: 8px 0; color: #2563eb; }
+body.dark-mode .pris { color: #60a5fa; }
+
+.btn-outline, .btn-link {
+  cursor: pointer;
+  font: inherit;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.btn-outline {
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: inherit;
+}
+
+.btn-link {
+  border: none;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+body.dark-mode .btn-link {
+  background: #334155;
+  color: #93c5fd;
+}
+
+.extra-box {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+}
+
+body.dark-mode .extra-box { background: #0f172a; }
+
+.dold { display: none; }
+
+.kundvagn {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+body.dark-mode .kundvagn { border-top-color: #334155; }
+
+.antal-rad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stepper button {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+body.dark-mode .stepper button {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.total-rad { font-size: 1.1rem; margin: 14px 0 0; text-align: right; }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Nordic Sound – Produktsida</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">🎧 Nordic Sound</span>
+    <button id="tema-knapp" class="btn-outline">🌙 Dark Mode</button>
+  </header>
+
+  <main class="produkt-kort">
+    <span class="etikett">Nyhet</span>
+    <h1>Studio Pro Trådlös</h1>
+    <p class="pris">890 kr</p>
+    <p>Kristallklart ljud och 30 timmars batteritid för studier och kodning.</p>
+
+    <button id="las-mer-knapp" class="btn-link">Visa specifikationer</button>
+    <div id="extra-info" class="extra-box dold">
+      <ul>
+        <li>Bluetooth 5.3 &amp; USB-C snabbladdning</li>
+        <li>Aktiv brusreducering (ANC)</li>
+        <li>Vikt: 235 gram</li>
+      </ul>
+    </div>
+
+    <section class="kundvagn">
+      <div class="antal-rad">
+        <span>Antal i kundvagn:</span>
+        <div class="stepper">
+          <button id="minus-knapp" aria-label="Minska">−</button>
+          <strong id="antal-text">1</strong>
+          <button id="plus-knapp" aria-label="Öka">+</button>
+        </div>
+      </div>
+      <p class="total-rad">Totalt: <strong id="total-pris">890</strong> kr</p>
+    </section>
+  </main>
+</body>
+</html>

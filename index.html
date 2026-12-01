@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Från Python till JavaScript – Programmering nivå 1</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/curriculum.js" defer></script>
+  <script src="js/downloads.js" defer></script>
+  <script src="js/sandbox.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#oversikt" class="brand" data-nav="oversikt">
+        <span class="brand-badge">Py → JS</span>
+        <span class="brand-text">
+          <strong>JavaScript på webben</strong>
+          <small>Programmering nivå 1</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <button class="nav-btn active" data-view="oversikt">Översikt</button>
+        <button class="nav-btn" data-view="moduler">Moduler &amp; Övningar</button>
+        <button class="nav-btn" data-view="jamfor">Python ↔ JS</button>
+        <button class="nav-btn" data-view="sandlada">Sandlåda</button>
+        <button class="nav-btn" data-view="projekt">Miniprojekt &amp; Mallar</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="progress-pill" id="global-progress" title="Dina avklarade moment">
+          <span id="progress-label">0 / 0 klara</span>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Växla ljust/mörkt tema" aria-label="Växla tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="app-root">
+    <noscript>
+      <div class="card">
+        <h2>JavaScript krävs</h2>
+        <p>Aktivera JavaScript i din webbläsare för att använda lärplattformen.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Programmering nivå 1 • Från Python till Vanilla JavaScript</span>
+      <span>Tips: Använd alltid <code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code> i dina egna projekt.</span>
+    </div>
+  </footer>
+</body>
+</html>
