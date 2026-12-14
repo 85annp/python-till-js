@@ -491,6 +491,115 @@ window.KURS_DATA = {
             js: `// Översätt Python-koden i exemplet ovanför till JavaScript\nconst kurser = [\n  { namn: "Programmering Nivå 1", poang: 100, klar: true },\n  { namn: "Webbutveckling Nivå 1", poang: 100, klar: true },\n  { namn: "Engelska Nivå 1", poang: 100, klar: false }\n];\n\nlet klaraPoang = 0;\n\n// Loopa med for...of här!\n`
           },
           solutionJs: `const kurser = [\n  { namn: "Programmering Nivå 1", poang: 100, klar: true },\n  { namn: "Webbutveckling Nivå 1", poang: 100, klar: true },\n  { namn: "Engelska Nivå 1", poang: 100, klar: false }\n];\n\nlet klaraPoang = 0;\nfor (const kurs of kurser) {\n  if (kurs.klar) {\n    klaraPoang += kurs.poang;\n  } else {\n    console.log(\`Kvar att läsa: \${kurs.namn}\`);\n  }\n}\nconsole.log(\`Totalt klara poäng: \${klaraPoang}\`);`
+        },
+        {
+          id: "ovning-1-6",
+          title: "Övning 1F: Betygssättaren (if / else if / else)",
+          badge: "Övning 1 • Del F",
+          mode: "console",
+          templateId: "modul1-konsol",
+          description: "Översätt en funktion med flera villkorsgrenar från Python (elif) till JavaScript (else if) för att omvandla provpoäng till betyg.",
+          pythonReference: `def satt_betyg(poang):\n    if poang >= 90:\n        return "A"\n    elif poang >= 75:\n        return "C"\n    elif poang >= 50:\n        return "E"\n    else:\n        return "F"\n\nprint("92p:", satt_betyg(92))\nprint("68p:", satt_betyg(68))\nprint("41p:", satt_betyg(41))`,
+          tasks: [
+            "Skapa funktionen sattBetyg(poang) med function.",
+            "Använd if, else if och else med måsvingar { }.",
+            "Returnera rätt betygsbokstav med return.",
+            "Testa funktionen med 92, 68 och 41 poäng i console.log()."
+          ],
+          hint: "Kom ihåg att Pythons elif skrivs som två ord i JavaScript: else if (...).",
+          starterFiles: {
+            html: "",
+            css: "",
+            js: `// Översätt funktionen satt_betyg i exemplet ovanför till JavaScript\n\nfunction sattBetyg(poang) {\n  // Din kod här\n}\n\nconsole.log("92p:", sattBetyg(92));\nconsole.log("68p:", sattBetyg(68));\nconsole.log("41p:", sattBetyg(41));\n`
+          },
+          solutionJs: `function sattBetyg(poang) {\n  if (poang >= 90) {\n    return "A";\n  } else if (poang >= 75) {\n    return "C";\n  } else if (poang >= 50) {\n    return "E";\n  } else {\n    return "F";\n  }\n}\n\nconsole.log("92p:", sattBetyg(92));\nconsole.log("68p:", sattBetyg(68));\nconsole.log("41p:", sattBetyg(41));`
+        },
+        {
+          id: "ovning-1-7",
+          title: "Övning 1G: Biobiljett & Behörighet (&&, ||, !)",
+          badge: "Övning 1 • Del G",
+          mode: "console",
+          templateId: "modul1-konsol",
+          description: "Öva på att översätta logiska operatorer (and, or, not) och booleska värden (True/False) till JavaScript.",
+          pythonReference: `def far_se_film(alder, med_vuxen, ar_slutsalt):\n    if ar_slutsalt:\n        return False\n    if alder >= 15 or (alder >= 11 and med_vuxen):\n        return True\n    return False\n\nprint("16 år:", far_se_film(16, False, False))\nprint("12 år med vuxen:", far_se_film(12, True, False))\nprint("Slutsåld:", far_se_film(20, False, True))`,
+          tasks: [
+            "Skapa funktionen farSeFilm(alder, medVuxen, arSlutsalt).",
+            "Använd !, || och && korrekt (inga and/or/not).",
+            "Returnera true eller false med små bokstäver.",
+            "Testa alla tre fallen i konsolen."
+          ],
+          hint: "Parenteser runt (alder >= 11 && medVuxen) gör det tydligt att de hör ihop före ||.",
+          starterFiles: {
+            html: "",
+            css: "",
+            js: `// Översätt Python-funktionen i exemplet ovanför till JavaScript\n\nfunction farSeFilm(alder, medVuxen, arSlutsalt) {\n  // Din kod här\n}\n\nconsole.log("16 år:", farSeFilm(16, false, false));\nconsole.log("12 år med vuxen:", farSeFilm(12, true, false));\nconsole.log("Slutsåld:", farSeFilm(20, false, true));\n`
+          },
+          solutionJs: `function farSeFilm(alder, medVuxen, arSlutsalt) {\n  if (arSlutsalt) {\n    return false;\n  }\n  if (alder >= 15 || (alder >= 11 && medVuxen)) {\n    return true;\n  }\n  return false;\n}\n\nconsole.log("16 år:", farSeFilm(16, false, false));\nconsole.log("12 år med vuxen:", farSeFilm(12, true, false));\nconsole.log("Slutsåld:", farSeFilm(20, false, true));`
+        },
+        {
+          id: "ovning-1-8",
+          title: "Övning 1H: Multiplikationstabell & Nedräkning (for-loop)",
+          badge: "Övning 1 • Del H",
+          mode: "console",
+          templateId: "modul1-konsol",
+          description: "Öva på klassiska for-loopar med startvärde, villkor och steg (istället för Pythons range()).",
+          pythonReference: `print("--- 7:ans tabell ---")\nfor i in range(1, 11):\n    print(f"7 x {i} = {7 * i}")\n\nprint("--- Nedräkning ---")\nfor n in range(5, 0, -1):\n    print(n)\nprint("Lyft!")`,
+          tasks: [
+            "Skriv en for-loop från 1 till och med 10 (i <= 10) som skriver ut 7:ans multiplikationstabell.",
+            "Skriv en andra for-loop från 5 ner till 1 (n >= 1; n--) som räknar ner.",
+            "Skriv ut \"Lyft!\" efter nedräkningen."
+          ],
+          hint: "En nedräkningsloop kan börja med for (let n = 5; n >= 1; n--) { ... }.",
+          starterFiles: {
+            html: "",
+            css: "",
+            js: `// Översätt båda range()-looparna i exemplet ovanför till JavaScript\nconsole.log("--- 7:ans tabell ---");\n\n\nconsole.log("--- Nedräkning ---");\n`
+          },
+          solutionJs: `console.log("--- 7:ans tabell ---");\nfor (let i = 1; i <= 10; i++) {\n  console.log(\`7 x \${i} = \${7 * i}\`);\n}\n\nconsole.log("--- Nedräkning ---");\nfor (let n = 5; n >= 1; n--) {\n  console.log(n);\n}\nconsole.log("Lyft!");`
+        },
+        {
+          id: "ovning-1-9",
+          title: "Övning 1I: Temperaturstatistik (for...of & extremvärden)",
+          badge: "Övning 1 • Del I",
+          mode: "console",
+          templateId: "modul1-konsol",
+          description: "Analysera en array med veckans temperaturer genom att räkna ut medelvärde, högsta och lägsta temperatur.",
+          pythonReference: `grader = [14, 19, 11, 23, 17]\nsumma = 0\nhogst = grader[0]\nlagst = grader[0]\n\nfor g in grader:\n    summa += g\n    if g > hogst:\n        hogst = g\n    if g < lagst:\n        lagst = g\n\nsnitt = summa / len(grader)\nprint(f"Snitt: {snitt} °C, Högst: {hogst} °C, Lägst: {lagst} °C")`,
+          tasks: [
+            "Initiera let summa = 0, let hogst = grader[0] och let lagst = grader[0].",
+            "Loopa igenom grader med for (const g of grader).",
+            "Uppdatera summa, hogst och lagst inuti loopen.",
+            "Räkna ut snittet med grader.length och skriv ut resultatet."
+          ],
+          hint: "Använd .length utan parenteser på arrayen: summa / grader.length.",
+          starterFiles: {
+            html: "",
+            css: "",
+            js: `// Översätt Python-koden i exemplet ovanför till JavaScript\nconst grader = [14, 19, 11, 23, 17];\n\n// Din kod här\n`
+          },
+          solutionJs: `const grader = [14, 19, 11, 23, 17];\nlet summa = 0;\nlet hogst = grader[0];\nlet lagst = grader[0];\n\nfor (const g of grader) {\n  summa += g;\n  if (g > hogst) {\n    hogst = g;\n  }\n  if (g < lagst) {\n    lagst = g;\n  }\n}\n\nconst snitt = summa / grader.length;\nconsole.log(\`Snitt: \${snitt} °C, Högst: \${hogst} °C, Lägst: \${lagst} °C\`);`
+        },
+        {
+          id: "ovning-1-10",
+          title: "Övning 1J: Varukorgens totalpris (Array med objekt)",
+          badge: "Övning 1 • Del J",
+          mode: "console",
+          templateId: "modul1-konsol",
+          description: "Beräkna totalsumman för en varukorg där varje vara är ett objekt med namn, styckpris och antal.",
+          pythonReference: `varukorg = [\n    {"vara": "Mus", "pris": 299, "antal": 1},\n    {"vara": "USB-C-kabel", "pris": 149, "antal": 2},\n    {"vara": "Musmatta", "pris": 199, "antal": 1}\n]\n\ntotal = 0\nfor rad in varukorg:\n    radsumma = rad["pris"] * rad["antal"]\n    total += radsumma\n    print(f"{rad['antal']}x {rad['vara']} = {radsumma} kr")\nprint(f"Att betala: {total} kr")`,
+          tasks: [
+            "Loopa igenom varukorg med for (const rad of varukorg).",
+            "Räkna ut radsumma = rad.pris * rad.antal för varje objekt.",
+            "Skriv ut varje rad och lägg till radsumma i total.",
+            "Skriv ut slutsumman efter loopen."
+          ],
+          hint: "Punktnotation som rad.vara, rad.pris och rad.antal gör koden kort och tydlig.",
+          starterFiles: {
+            html: "",
+            css: "",
+            js: `// Översätt varukorgsexemplet ovanför till JavaScript\nconst varukorg = [\n  { vara: "Mus", pris: 299, antal: 1 },\n  { vara: "USB-C-kabel", pris: 149, antal: 2 },\n  { vara: "Musmatta", pris: 199, antal: 1 }\n];\n\nlet total = 0;\n\n// Din loop här\n`
+          },
+          solutionJs: `const varukorg = [\n  { vara: "Mus", pris: 299, antal: 1 },\n  { vara: "USB-C-kabel", pris: 149, antal: 2 },\n  { vara: "Musmatta", pris: 199, antal: 1 }\n];\n\nlet total = 0;\nfor (const rad of varukorg) {\n  const radsumma = rad.pris * rad.antal;\n  total += radsumma;\n  console.log(\`\${rad.antal}x \${rad.vara} = \${radsumma} kr\`);\n}\nconsole.log(\`Att betala: \${total} kr\`);`
         }
       ]
     },
@@ -1082,6 +1191,242 @@ minusKnapp.addEventListener("click", () => {
     uppdateraKundvagn();
   }
 });`
+        },
+        {
+          id: "ovning-2-4",
+          title: "Övning 2D: Reaknapp & querySelectorAll",
+          badge: "Övning 2 • Del D",
+          mode: "web",
+          description: "Använd document.querySelectorAll() för att ändra flera prislappar på en gång, markera reapriset med en CSS-klass och stänga av knappen med disabled.",
+          tasks: [
+            "Hämta #rea-knapp och alla prislappar (.pris) med querySelectorAll().",
+            "När användaren klickar på #rea-knapp: loopa igenom alla prislappar med for...of.",
+            "Läs det nuvarande talet med Number(prisEl.dataset.ordinarie), halvera det och uppdatera textContent till t.ex. \"Rea: 150 kr\".",
+            "Lägg till CSS-klassen \"rea\" på varje prislapp och sätt reaKnapp.disabled = true samt byt knapptext till \"Rea aktiverad!\"."
+          ],
+          hint: "Du kan komma åt HTML-attributet data-ordinarie=\"300\" direkt i JS med prisEl.dataset.ordinarie!",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Sommarrea</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="butik">
+    <div class="top">
+      <h1>🛍️ Teknikbutik</h1>
+      <button id="rea-knapp">Aktivera 50 % rea</button>
+    </div>
+    <div class="grid">
+      <article class="vara"><strong>Tangentbord</strong><p class="pris" data-ordinarie="600">600 kr</p></article>
+      <article class="vara"><strong>Gamingmus</strong><p class="pris" data-ordinarie="400">400 kr</p></article>
+      <article class="vara"><strong>Musmatta</strong><p class="pris" data-ordinarie="180">180 kr</p></article>
+      <article class="vara"><strong>Webbkamera</strong><p class="pris" data-ordinarie="500">500 kr</p></article>
+    </div>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 20px; }
+.butik { max-width: 520px; margin: 0 auto; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+button { padding: 9px 14px; border: none; border-radius: 8px; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vara { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
+.pris { margin: 8px 0 0; font-weight: 700; color: #334155; }
+.pris.rea { color: #dc2626; }`,
+            js: `const reaKnapp = document.querySelector("#rea-knapp");
+const allaPriser = document.querySelectorAll(".pris");
+
+// Koppla click till reaKnapp och loopa igenom allaPriser med for...of
+`
+          },
+          solutionJs: `const reaKnapp = document.querySelector("#rea-knapp");
+const allaPriser = document.querySelectorAll(".pris");
+
+reaKnapp.addEventListener("click", () => {
+  for (const prisEl of allaPriser) {
+    const ordinarie = Number(prisEl.dataset.ordinarie);
+    prisEl.textContent = \`Rea: \${ordinarie * 0.5} kr\`;
+    prisEl.classList.add("rea");
+  }
+  reaKnapp.disabled = true;
+  reaKnapp.textContent = "Rea aktiverad!";
+});`
+        },
+        {
+          id: "ovning-2-5",
+          title: "Övning 2E: Stämningskort (Temaklasser & Tillstånd)",
+          badge: "Övning 2 • Del E",
+          mode: "web",
+          description: "Bygg en kortväxlare med tre lägen (Fokus, Paus, Kodning) där JavaScript byter både text, ikon och färgklass på kortet.",
+          tasks: [
+            "Hämta #kort, #ikon, #rubrik, #beskrivning och alla tre lägesknapparna.",
+            "Skapa en hjälpfunktion sattLage(ikon, rubrik, text, temaKlass) som uppdaterar textContent och byter tema-klass på #kort.",
+            "Ta bort gamla temaklasser (\"tema-fokus\", \"tema-paus\", \"tema-kodning\") innan du lägger till den nya.",
+            "Koppla klickhändelser till alla tre knapparna."
+          ],
+          hint: "Du kan ta bort flera klasser samtidigt med kort.classList.remove(\"tema-fokus\", \"tema-paus\", \"tema-kodning\");.",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Stämningskort</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="kort" class="kort tema-fokus">
+    <div id="ikon" class="ikon">🎯</div>
+    <h1 id="rubrik">Fokusläge</h1>
+    <p id="beskrivning">Dags att stänga ute störningsmoment och lösa uppgifter.</p>
+    <div class="knappar">
+      <button id="btn-fokus">🎯 Fokus</button>
+      <button id="btn-paus">☕ Paus</button>
+      <button id="btn-kodning">💻 Kodning</button>
+    </div>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #f1f5f9; padding: 24px; }
+.kort { max-width: 440px; margin: 0 auto; padding: 26px; border-radius: 16px; text-align: center; transition: background 0.2s, color 0.2s; }
+.kort.tema-fokus { background: #dbeafe; color: #1e3a8a; }
+.kort.tema-paus { background: #dcfce7; color: #14532d; }
+.kort.tema-kodning { background: #1e293b; color: #f8fafc; }
+.ikon { font-size: 2.6rem; }
+.knappar { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+button { padding: 8px 14px; border: 1px solid rgba(0,0,0,0.15); border-radius: 8px; background: rgba(255,255,255,0.85); color: #0f172a; font-weight: 600; cursor: pointer; }`,
+            js: `const kort = document.querySelector("#kort");
+const ikon = document.querySelector("#ikon");
+const rubrik = document.querySelector("#rubrik");
+const beskrivning = document.querySelector("#beskrivning");
+
+function sattLage(nyIkon, nyRubrik, nyText, temaKlass) {
+  // Uppdatera textContent och klasser på kort
+}
+
+// Koppla klick på #btn-fokus, #btn-paus och #btn-kodning
+`
+          },
+          solutionJs: `const kort = document.querySelector("#kort");
+const ikon = document.querySelector("#ikon");
+const rubrik = document.querySelector("#rubrik");
+const beskrivning = document.querySelector("#beskrivning");
+
+function sattLage(nyIkon, nyRubrik, nyText, temaKlass) {
+  ikon.textContent = nyIkon;
+  rubrik.textContent = nyRubrik;
+  beskrivning.textContent = nyText;
+  kort.classList.remove("tema-fokus", "tema-paus", "tema-kodning");
+  kort.classList.add(temaKlass);
+}
+
+document.querySelector("#btn-fokus").addEventListener("click", () => {
+  sattLage("🎯", "Fokusläge", "Dags att stänga ute störningsmoment och lösa uppgifter.", "tema-fokus");
+});
+
+document.querySelector("#btn-paus").addEventListener("click", () => {
+  sattLage("☕", "Pausläge", "Ta en bensträckare och fyll på med vatten!", "tema-paus");
+});
+
+document.querySelector("#btn-kodning").addEventListener("click", () => {
+  sattLage("💻", "Kodningsläge", "DevTools öppet, JavaScript igång!", "tema-kodning");
+});`
+        },
+        {
+          id: "ovning-2-6",
+          title: "Övning 2F: Poängmätare & Nivåindikator",
+          badge: "Övning 2 • Del F",
+          mode: "web",
+          description: "Träna på att hålla en variabel (poang) synkad med DOM: uppdatera text, bredden på en förloppsindikator (style.width) och statusklass när gränser passeras.",
+          tasks: [
+            "Skapa let poang = 0; (max 100).",
+            "Klick på #plus10 ökar med 10 (men inte över 100), och #nollstall sätter tillbaka till 0.",
+            "Uppdatera #poang-text (\"0 / 100 p\") och stapelns bredd med stapel.style.width = poang + \"%\".",
+            "Om poang === 100: lägg till klassen \"klar\" på #status-ruta och ändra texten till \"🎉 Maxpoäng uppnådd!\"."
+          ],
+          hint: "Använd Math.min(100, poang + 10) eller en if-sats så att poängen aldrig går över 100.",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Poängmätare</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="kort">
+    <h1>⚡ XP-mätare</h1>
+    <p id="poang-text">0 / 100 p</p>
+    <div class="spar"><div id="stapel" class="stapel"></div></div>
+    <p id="status-ruta" class="status">Fortsätt samla poäng!</p>
+    <div class="rad">
+      <button id="plus10">+10 XP</button>
+      <button id="nollstall" class="sek">Nollställ</button>
+    </div>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 24px; }
+.kort { max-width: 420px; margin: 0 auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+.spar { height: 16px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.stapel { height: 100%; width: 0%; background: #2563eb; transition: width 0.25s; }
+.status { padding: 8px 12px; border-radius: 8px; background: #f1f5f9; font-weight: 600; }
+.status.klar { background: #dcfce7; color: #166534; }
+.rad { display: flex; gap: 8px; margin-top: 14px; }
+button { padding: 9px 14px; border: none; border-radius: 8px; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
+button.sek { background: #e2e8f0; color: #1e293b; }`,
+            js: `const poangText = document.querySelector("#poang-text");
+const stapel = document.querySelector("#stapel");
+const statusRuta = document.querySelector("#status-ruta");
+const plus10 = document.querySelector("#plus10");
+const nollstall = document.querySelector("#nollstall");
+
+let poang = 0;
+
+function ritaMatare() {
+  // Uppdatera poangText, stapel.style.width och statusRuta
+}
+
+// Koppla klick på plus10 och nollstall
+`
+          },
+          solutionJs: `const poangText = document.querySelector("#poang-text");
+const stapel = document.querySelector("#stapel");
+const statusRuta = document.querySelector("#status-ruta");
+const plus10 = document.querySelector("#plus10");
+const nollstall = document.querySelector("#nollstall");
+
+let poang = 0;
+
+function ritaMatare() {
+  poangText.textContent = \`\${poang} / 100 p\`;
+  stapel.style.width = poang + "%";
+  if (poang === 100) {
+    statusRuta.textContent = "🎉 Maxpoäng uppnådd!";
+    statusRuta.classList.add("klar");
+  } else {
+    statusRuta.textContent = "Fortsätt samla poäng!";
+    statusRuta.classList.remove("klar");
+  }
+}
+
+plus10.addEventListener("click", () => {
+  if (poang < 100) {
+    poang += 10;
+    ritaMatare();
+  }
+});
+
+nollstall.addEventListener("click", () => {
+  poang = 0;
+  ritaMatare();
+});`
         }
       ]
     },
@@ -1591,6 +1936,275 @@ form.addEventListener("submit", (event) => {
   input.value = "";
   input.focus();
 });`
+        },
+        {
+          id: "ovning-3-4",
+          title: "Övning 3D: Dela notan (Validering & Number())",
+          badge: "Övning 3 • Del D",
+          mode: "web",
+          description: "Bygg en kalkylator för att dela en restaurangnota (inklusive valfri dricks) mellan ett antal personer med tydlig felhantering.",
+          tasks: [
+            "Läs in #notan-input, #dricks-select och #personer-input.",
+            "Validera med tidiga return-satser: notan måste vara > 0 och antal personer >= 1.",
+            "Räkna ut belopp per person: (notan * dricksFaktor) / personer och visa med .toFixed(2).",
+            "Uppdatera direkt vid \"input\" och \"change\" så ingen omladdning behövs."
+          ],
+          hint: "Kontrollera if (notanInput.value.trim() === \"\" || notan <= 0) innan du delar.",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Dela notan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="kort">
+    <h1>🍕 Dela notan</h1>
+    <label for="notan-input">Totalsumma (kr):</label>
+    <input id="notan-input" type="number" min="1" placeholder="T.ex. 640">
+
+    <label for="dricks-select">Dricks:</label>
+    <select id="dricks-select">
+      <option value="1">Ingen dricks (0 %)</option>
+      <option value="1.1">Trevligt (10 %)</option>
+      <option value="1.15">Toppen (15 %)</option>
+    </select>
+
+    <label for="personer-input">Antal personer:</label>
+    <input id="personer-input" type="number" min="1" value="2">
+
+    <p id="resultat" class="resultat">Fyll i belopp för att räkna ut.</p>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #fffbeb; padding: 24px; }
+.kort { max-width: 420px; margin: 0 auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); display: grid; gap: 10px; }
+input, select { padding: 9px 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+.resultat { margin-top: 8px; padding: 12px; border-radius: 8px; background: #fef3c7; font-weight: 700; text-align: center; }
+.resultat.fel { background: #fee2e2; color: #991b1b; }`,
+            js: `const notanInput = document.querySelector("#notan-input");
+const dricksSelect = document.querySelector("#dricks-select");
+const personerInput = document.querySelector("#personer-input");
+const resultat = document.querySelector("#resultat");
+
+function berakna() {
+  // Validera indata och uppdatera #resultat
+}
+
+// Koppla "input" och "change"
+`
+          },
+          solutionJs: `const notanInput = document.querySelector("#notan-input");
+const dricksSelect = document.querySelector("#dricks-select");
+const personerInput = document.querySelector("#personer-input");
+const resultat = document.querySelector("#resultat");
+
+function berakna() {
+  const notan = Number(notanInput.value);
+  const dricks = Number(dricksSelect.value);
+  const personer = Number(personerInput.value);
+
+  resultat.classList.remove("fel");
+  if (notanInput.value.trim() === "" || notan <= 0) {
+    resultat.textContent = "Skriv en giltig summa större än 0.";
+    resultat.classList.add("fel");
+    return;
+  }
+  if (personerInput.value.trim() === "" || personer < 1) {
+    resultat.textContent = "Antalet personer måste vara minst 1.";
+    resultat.classList.add("fel");
+    return;
+  }
+
+  const perPerson = (notan * dricks) / personer;
+  resultat.textContent = \`Varje person betalar \${perPerson.toFixed(2)} kr\`;
+}
+
+notanInput.addEventListener("input", berakna);
+personerInput.addEventListener("input", berakna);
+dricksSelect.addEventListener("change", berakna);`
+        },
+        {
+          id: "ovning-3-5",
+          title: "Övning 3E: Kommentarsfält med teckenräknare",
+          badge: "Övning 3 • Del E",
+          mode: "web",
+          description: "Kombinera live-lyssnaren \"input\" på en <textarea> (med maxgräns på 80 tecken) och createElement() för att publicera säkra kommentarer med textContent.",
+          tasks: [
+            "Vid \"input\" på #kommentar-text: räkna längden (kommentarText.value.length) och visa \"X / 80 tecken\" i #raknare.",
+            "Om längden > 80: lägg till klassen \"over\" på #raknare och sätt #skicka-knapp.disabled = true.",
+            "Vid \"submit\" på #kommentar-form: hindra omladdning, kontrollera att texten inte är tom och skapa en ny <li> med textContent.",
+            "Töm textrutan och nollställ räknaren efter att kommentaren lagts till."
+          ],
+          hint: "Anropa din räknarfunktion även direkt efter submit när du tömt textrutan, så återställs räknaren till 0 / 80!",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Kommentarer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="kort">
+    <h1>💬 Gästbok</h1>
+    <form id="kommentar-form">
+      <textarea id="kommentar-text" rows="3" placeholder="Skriv en kommentar (max 80 tecken)..."></textarea>
+      <div class="rad">
+        <span id="raknare">0 / 80 tecken</span>
+        <button id="skicka-knapp" type="submit">Publicera</button>
+      </div>
+    </form>
+    <ul id="kommentar-lista"></ul>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 24px; }
+.kort { max-width: 460px; margin: 0 auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 2px solid #cbd5e1; border-radius: 8px; font: inherit; }
+.rad { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+#raknare { font-size: 0.88rem; color: #475569; font-weight: 600; }
+#raknare.over { color: #dc2626; }
+button { padding: 8px 16px; border: none; border-radius: 8px; background: #2563eb; color: white; font-weight: 600; cursor: pointer; }
+button:disabled { background: #94a3b8; cursor: not-allowed; }
+ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+li { padding: 10px 12px; background: #f1f5f9; border-radius: 8px; }`,
+            js: `const form = document.querySelector("#kommentar-form");
+const textRuta = document.querySelector("#kommentar-text");
+const raknare = document.querySelector("#raknare");
+const skickaKnapp = document.querySelector("#skicka-knapp");
+const lista = document.querySelector("#kommentar-lista");
+
+function uppdateraRaknare() {
+  // Uppdatera räknartext, .over-klass och skickaKnapp.disabled
+}
+
+// Koppla "input" på textRuta och "submit" på form
+`
+          },
+          solutionJs: `const form = document.querySelector("#kommentar-form");
+const textRuta = document.querySelector("#kommentar-text");
+const raknare = document.querySelector("#raknare");
+const skickaKnapp = document.querySelector("#skicka-knapp");
+const lista = document.querySelector("#kommentar-lista");
+
+function uppdateraRaknare() {
+  const langd = textRuta.value.length;
+  raknare.textContent = \`\${langd} / 80 tecken\`;
+  const forLang = langd > 80;
+  raknare.classList.toggle("over", forLang);
+  skickaKnapp.disabled = forLang;
+}
+
+textRuta.addEventListener("input", uppdateraRaknare);
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = textRuta.value.trim();
+  if (text === "" || text.length > 80) return;
+
+  const li = document.createElement("li");
+  li.textContent = text;
+  lista.prepend(li);
+
+  textRuta.value = "";
+  uppdateraRaknare();
+});`
+        },
+        {
+          id: "ovning-3-6",
+          title: "Övning 3F: Sökfilter i kurskatalog",
+          badge: "Övning 3 • Del F",
+          mode: "web",
+          description: "Filtrera en array av kursobjekt i realtid när användaren skriver i ett sökfält och rita ut träffarna dynamiskt i DOM.",
+          tasks: [
+            "Skapa en funktion ritaLista(sokText) som tömmer #resultat-lista (innerHTML = \"\").",
+            "Loopa igenom arrayen kurser med for...of och jämför med .toLowerCase().includes(sokText.toLowerCase()).",
+            "Skapa en <li> med createElement(\"li\") för varje matchande kurs.",
+            "Om inga kurser matchar: visa en <li> med texten \"Inga kurser matchade sökningen.\"",
+            "Koppla \"input\" på #sok-input och anropa ritaLista(\"\") från start så alla kurser syns."
+          ],
+          hint: "Använd kurs.namn.toLowerCase().includes(sok) så att sökningen fungerar oavsett stora eller små bokstäver!",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Kurssök</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="kort">
+    <h1>🔎 Sök kurser</h1>
+    <input id="sok-input" type="search" placeholder="Skriv t.ex. Nivå 1 eller Webb...">
+    <ul id="resultat-lista"></ul>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #eef2ff; padding: 24px; }
+.kort { max-width: 460px; margin: 0 auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+li { padding: 10px 12px; background: #f8fafc; border-left: 3px solid #4f46e5; border-radius: 6px; }`,
+            js: `const kurser = [
+  { namn: "Programmering Nivå 1", poang: 100 },
+  { namn: "Webbutveckling Nivå 1", poang: 100 },
+  { namn: "Matematik Nivå 1c", poang: 100 },
+  { namn: "Engelska Nivå 1", poang: 100 },
+  { namn: "Fysik Nivå 1a", poang: 150 }
+];
+
+const sokInput = document.querySelector("#sok-input");
+const lista = document.querySelector("#resultat-lista");
+
+function ritaLista(sokText) {
+  // Töm lista, filtrera med for...of och lägg till <li>
+}
+
+// Koppla "input" och anropa ritaLista("")
+`
+          },
+          solutionJs: `const kurser = [
+  { namn: "Programmering Nivå 1", poang: 100 },
+  { namn: "Webbutveckling Nivå 1", poang: 100 },
+  { namn: "Matematik Nivå 1c", poang: 100 },
+  { namn: "Engelska Nivå 1", poang: 100 },
+  { namn: "Fysik Nivå 1a", poang: 150 }
+];
+
+const sokInput = document.querySelector("#sok-input");
+const lista = document.querySelector("#resultat-lista");
+
+function ritaLista(sokText) {
+  lista.innerHTML = "";
+  const sok = sokText.trim().toLowerCase();
+  let traffar = 0;
+
+  for (const kurs of kurser) {
+    if (kurs.namn.toLowerCase().includes(sok)) {
+      const li = document.createElement("li");
+      li.textContent = \`\${kurs.namn} (\${kurs.poang} p)\`;
+      lista.appendChild(li);
+      traffar++;
+    }
+  }
+
+  if (traffar === 0) {
+    const tom = document.createElement("li");
+    tom.textContent = "Inga kurser matchade sökningen.";
+    lista.appendChild(tom);
+  }
+}
+
+sokInput.addEventListener("input", () => {
+  ritaLista(sokInput.value);
+});
+
+ritaLista("");`
         }
       ]
     },
@@ -1836,6 +2450,234 @@ nastaKortKnapp.addEventListener("click", () => {
 });
 
 visaKort();`
+        },
+        {
+          id: "ovning-4-3",
+          title: "Övning 4C: Buggjakten 2 – Quizet som staplar knappar",
+          badge: "Övning 4 • Felsökning 2",
+          mode: "web",
+          description: "Det här lilla quizet har tre vanliga projektbuggar: svarsknapparna staplas på varandra, rätt-räkningen blir fel och Starta om glömmer nollställa poängen. Laga alla tre!",
+          tasks: [
+            "Bugg 1: Töm #alternativ-lista i början av visaFraga() (alternativLista.innerHTML = \"\") så att gamla knappar försvinner.",
+            "Bugg 2: Kontrollera rätt svar i loopen (i === aktuell.rattIndex) istället för fel jämförelse.",
+            "Bugg 3: Se till att #starta-om nollställer BÅDE index och poang och uppdaterar poängtexten!"
+          ],
+          hint: "Tryck på ett svar och klicka sedan på Nästa för att se vad som händer med knapparna och poängen!",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Trasigt Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="kort">
+    <p>Poäng: <strong id="poang">0</strong></p>
+    <h2 id="fraga">Fråga...</h2>
+    <div id="alternativ-lista" class="alternativ"></div>
+    <p id="feedback"></p>
+    <div class="rad">
+      <button id="nasta">Nästa fråga</button>
+      <button id="starta-om">Starta om</button>
+    </div>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 24px; }
+.kort { max-width: 460px; margin: 0 auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+.alternativ { display: grid; gap: 8px; margin: 12px 0; }
+button { padding: 9px 14px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f1f5f9; font-weight: 600; cursor: pointer; text-align: left; }
+.rad { display: flex; gap: 8px; margin-top: 12px; }`,
+            js: `const fragor = [
+  { fraga: "Vad heter utskrift i JS?", alternativ: ["print()", "console.log()"], rattIndex: 1 },
+  { fraga: "Vilket attribut hindrar null-fel i <script>?", alternativ: ["defer", "lazy"], rattIndex: 0 }
+];
+
+let index = 0;
+let poang = 0;
+
+const fragaEl = document.querySelector("#fraga");
+const alternativLista = document.querySelector("#alternativ-lista");
+const feedback = document.querySelector("#feedback");
+const poangEl = document.querySelector("#poang");
+
+function visaFraga() {
+  // BUGG 1: Någonting saknas här så gamla knappar inte rensas!
+  const f = fragor[index];
+  fragaEl.textContent = f.fraga;
+  feedback.textContent = "";
+
+  for (let i = 0; i < f.alternativ.length; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = f.alternativ[i];
+    btn.addEventListener("click", () => {
+      if (btn.textContent === f.rattIndex) { // BUGG 2: Jämför text med siffra!
+        poang++;
+        poangEl.textContent = poang;
+        feedback.textContent = "Rätt!";
+      } else {
+        feedback.textContent = "Fel!";
+      }
+    });
+    alternativLista.appendChild(btn);
+  }
+}
+
+document.querySelector("#nasta").addEventListener("click", () => {
+  index = (index + 1) % fragor.length;
+  visaFraga();
+});
+
+document.querySelector("#starta-om").addEventListener("click", () => {
+  index = 0;
+  // BUGG 3: Poängen nollställs inte här eller på sidan!
+  visaFraga();
+});
+
+visaFraga();`
+          },
+          solutionJs: `const fragor = [
+  { fraga: "Vad heter utskrift i JS?", alternativ: ["print()", "console.log()"], rattIndex: 1 },
+  { fraga: "Vilket attribut hindrar null-fel i <script>?", alternativ: ["defer", "lazy"], rattIndex: 0 }
+];
+
+let index = 0;
+let poang = 0;
+
+const fragaEl = document.querySelector("#fraga");
+const alternativLista = document.querySelector("#alternativ-lista");
+const feedback = document.querySelector("#feedback");
+const poangEl = document.querySelector("#poang");
+
+function visaFraga() {
+  alternativLista.innerHTML = "";
+  const f = fragor[index];
+  fragaEl.textContent = f.fraga;
+  feedback.textContent = "";
+
+  for (let i = 0; i < f.alternativ.length; i++) {
+    const btn = document.createElement("button");
+    btn.textContent = f.alternativ[i];
+    btn.addEventListener("click", () => {
+      if (i === f.rattIndex) {
+        poang++;
+        poangEl.textContent = poang;
+        feedback.textContent = "Rätt!";
+      } else {
+        feedback.textContent = "Fel!";
+      }
+    });
+    alternativLista.appendChild(btn);
+  }
+}
+
+document.querySelector("#nasta").addEventListener("click", () => {
+  index = (index + 1) % fragor.length;
+  visaFraga();
+});
+
+document.querySelector("#starta-om").addEventListener("click", () => {
+  index = 0;
+  poang = 0;
+  poangEl.textContent = 0;
+  visaFraga();
+});
+
+visaFraga();`
+        },
+        {
+          id: "ovning-4-4",
+          title: "Övning 4D: Mini-omröstning (Data → render() → Events)",
+          badge: "Övning 4 • Arkitektur",
+          mode: "web",
+          description: "Bygg en live-omröstning där alla alternativ och rösttal ligger i en array av objekt och hela gränssnittet ritas om av en enda ritaOmrostning()-funktion.",
+          tasks: [
+            "Räkna ut det totala antalet röster i arrayen alternativ med en for...of-loop.",
+            "Töm #poll-lista och skapa en rad för varje alternativ med namn, antal röster och procentandel.",
+            "Skapa en knapp \"Rösta\" på varje rad som ökar alternativ.roster++ och sedan anropar ritaOmrostning().",
+            "Anropa ritaOmrostning() direkt när sidan laddas."
+          ],
+          hint: "Undvik division med noll när totalRoster === 0: const procent = totalRoster > 0 ? Math.round((alt.roster / totalRoster) * 100) : 0;",
+          starterFiles: {
+            html: `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Omröstning</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="kort">
+    <h1>📊 Favoritspråk i klassen</h1>
+    <p>Totalt antal röster: <strong id="total-roster">0</strong></p>
+    <div id="poll-lista" class="poll"></div>
+  </main>
+</body>
+</html>`,
+            css: `body { font-family: system-ui, sans-serif; background: #ecfeff; padding: 24px; }
+.kort { max-width: 460px; margin: 0 auto; background: white; padding: 24px; border-radius: 14px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+.poll { display: grid; gap: 10px; margin-top: 14px; }
+.rad { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #f8fafc; border-radius: 8px; }
+button { padding: 7px 14px; border: none; border-radius: 8px; background: #0d9488; color: white; font-weight: 600; cursor: pointer; }`,
+            js: `const alternativ = [
+  { namn: "Python", roster: 0 },
+  { namn: "JavaScript", roster: 0 },
+  { namn: "C#", roster: 0 }
+];
+
+const pollLista = document.querySelector("#poll-lista");
+const totalRosterEl = document.querySelector("#total-roster");
+
+function ritaOmrostning() {
+  // 1. Räkna totalt antal röster
+  // 2. Töm pollLista och skapa en .rad för varje alternativ
+}
+
+// 3. Starta genom att anropa ritaOmrostning()
+`
+          },
+          solutionJs: `const alternativ = [
+  { namn: "Python", roster: 0 },
+  { namn: "JavaScript", roster: 0 },
+  { namn: "C#", roster: 0 }
+];
+
+const pollLista = document.querySelector("#poll-lista");
+const totalRosterEl = document.querySelector("#total-roster");
+
+function ritaOmrostning() {
+  let total = 0;
+  for (const alt of alternativ) {
+    total += alt.roster;
+  }
+  totalRosterEl.textContent = total;
+  pollLista.innerHTML = "";
+
+  for (const alt of alternativ) {
+    const procent = total > 0 ? Math.round((alt.roster / total) * 100) : 0;
+
+    const rad = document.createElement("div");
+    rad.className = "rad";
+
+    const info = document.createElement("span");
+    info.textContent = \`\${alt.namn}: \${alt.roster} st (\${procent}%)\`;
+
+    const knapp = document.createElement("button");
+    knapp.textContent = "Rösta";
+    knapp.addEventListener("click", () => {
+      alt.roster++;
+      ritaOmrostning();
+    });
+
+    rad.append(info, knapp);
+    pollLista.appendChild(rad);
+  }
+}
+
+ritaOmrostning();`
         }
       ]
     }

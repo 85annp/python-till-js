@@ -13,10 +13,10 @@ Plattformen kräver ingen server, databas eller byggverktyg:
 
 - **Översikt:** Fyra tydliga moduler i egen takt och tre gyllene regler (`defer`, ren Vanilla JS, hårdkodad data i arrayer/objekt).
 - **Moduler & Övningar:**
-  - *Modul 1:* Från Python till JS (syntax, variabler, villkor, loopar, arrayer, funktioner och objekt) + **5 konsolövningar** (Momsräknaren, Jämnt/udda, Klasslistan & Poängkollen, Rabattfunktion & Returvärde, Kurser i objekt-array).
-  - *Modul 2:* DOM-manipulation (`defer`, `querySelector`, `querySelectorAll`, `textContent`, `classList.toggle`, första knappinteraktionen) + **3 DOM-övningar** (Elevkortet, Flikmenyn, Den levande webbsidan).
-  - *Modul 3:* Händelser & Användarinput (`addEventListener`, `Number()`, `preventDefault`, `createElement`, `remove`) + **3 händelseövningar** (Temperaturomvandlare i realtid, Gissa talet, Dynamisk inköpslista).
-  - *Modul 4:* Projektmetodik, felsökning i DevTools, **2 förberedande övningar** (Bugjakten, Mini-frågekort) och **3 valbara examinationsprojekt** (Interaktivt Quiz, To-Do-lista, Kalkylator/Omvandlare).
+  - *Modul 1:* Från Python till JS (syntax, variabler, villkor, loopar, arrayer, funktioner och objekt) + **10 konsolövningar** (Momsräknaren, Jämnt/udda, Klasslistan & Poängkollen, Rabattfunktion & Returvärde, Kurser i objekt-array, Betygssättaren, Biobiljett & Behörighet, Multiplikationstabell & Nedräkning, Temperaturstatistik, Varukorgens totalpris).
+  - *Modul 2:* DOM-manipulation (`defer`, `querySelector`, `querySelectorAll`, `textContent`, `classList.toggle`, första knappinteraktionen) + **6 DOM-övningar** (Elevkortet, Flikmenyn, Den levande webbsidan, Reaknapp & `querySelectorAll`, Stämningskort, Poängmätare).
+  - *Modul 3:* Händelser & Användarinput (`addEventListener`, `Number()`, `preventDefault`, `createElement`, `remove`) + **6 händelseövningar** (Temperaturomvandlare i realtid, Gissa talet, Dynamisk inköpslista, Dela notan, Kommentarsfält med teckenräknare, Sökfilter i kurskatalog).
+  - *Modul 4:* Projektmetodik, felsökning i DevTools, **4 förberedande övningar** (Bugjakten, Mini-frågekort, Buggjakten 2, Mini-omröstning) och **3 valbara examinationsprojekt** (Interaktivt Quiz, To-Do-lista, Kalkylator/Omvandlare).
 - **Python ↔ JS:** Sökbar jämförelseguide sida vid sida med knappen *Testa i sandlådan*.
 - **Inbyggd sandlåda:** Kör JavaScript isolerat med konsol och live-förhandsgranskning av HTML/CSS/JS. Kodutkast och framsteg sparas lokalt i webbläsarens `localStorage`.
 - **Startmallar (`templates/` & `.zip`-nedladdning):** Elever kan ladda ner färdiga startmallar direkt som `.zip` från plattformen för arbete i VS Code.
